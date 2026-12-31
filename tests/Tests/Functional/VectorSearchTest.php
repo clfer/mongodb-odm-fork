@@ -155,7 +155,7 @@ class VectorSearchTest extends BaseTestCase
             ->vectorSearch()
                 ->index('default')
                 ->path('content')
-                ->query('NoSQL document database')
+                ->query('MongoDB database')
                 ->model('voyage-4-lite')
                 ->numCandidates(10)
                 ->limit(2)
