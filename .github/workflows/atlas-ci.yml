@@ -34,10 +34,11 @@ jobs:
       mongodb-atlas-local:
         image: mongodb/mongodb-atlas-local:latest
         env:
-          VOYAGE_API_KEY: ${{ secrets.VOYAGE_API_KEY }}
-          EMBEDDING_PROVIDER_ENDPOINT: https://api.voyageai.com/v1/embeddings
+          VOYAGE_API_KEY: "not-used"
+          EMBEDDING_PROVIDER_ENDPOINT: http://host.docker.internal:8080/v1/embeddings
         ports:
           - 27017:27017
+        options: "--add-host=host.docker.internal:host-gateway"
 
     steps:
       - name: "Checkout"
@@ -83,6 +84,9 @@ jobs:
           composer-options: "--prefer-dist"
         env:
           SYMFONY_REQUIRE: ${{ matrix.symfony-version }}
+
+      - name: "Start the embedding provider"
+        run: "php -S 0.0.0.0:8080 .build/embedding-provider.php > /dev/null 2>&1 &"
 
       - name: "Run PHPUnit"
         run: "vendor/bin/phpunit --coverage-clover coverage.xml"

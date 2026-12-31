@@ -98,6 +98,7 @@ Tests need a **running MongoDB server**; the suite creates and drops collections
   - `CRYPT_SHARED_LIB_PATH` — Queryable Encryption tests (`tests/Tests/Functional/QueryableEncryptionTest.php`).
   - `VOYAGE_API_KEY` (with `EMBEDDING_PROVIDER_ENDPOINT`) — Automated Embeddings / Vector Search
     tests; they skip themselves when the cluster has no registered embedding model.
+    CI does not call Voyage AI: `.build/embedding-provider.php` stands in for it.
 - **Groups**: tests tagged `#[Group('atlas')]` (Atlas Search, Vector Search, search-index waits)
   require Atlas and are excluded in CI with `--exclude-group=atlas`. Tests tagged
   `#[Group('performance')]` are excluded from the default suite and run through PHPBench.
